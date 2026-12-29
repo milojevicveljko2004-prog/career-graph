@@ -1,0 +1,6 @@
+@CareerGraph.Api_HostAddress = http://localhost:5210
+
+GET {{CareerGraph.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
