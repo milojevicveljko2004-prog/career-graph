@@ -1,4 +1,5 @@
 using Neo4j.Driver;
+using CareerGraph.Api.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -35,6 +36,9 @@ builder.Services.AddSingleton<IDriver>(_ =>
         AuthTokens.Basic(username, password));
 });
 
+builder.Services.AddScoped<DeveloperService>();
+
+builder.Services.AddScoped<CompanyService>();
 var app = builder.Build();
 
 // dodato za Swagger:

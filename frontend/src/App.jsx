@@ -1,48 +1,52 @@
-import { useEffect, useState } from "react";
-
-const apiUrl = import.meta.env.VITE_API_URL;
+import { useState } from "react";
+import DevelopersPage from "./pages/DevelopersPage";
+import CompaniesPage from "./pages/CompaniesPage";
 
 function App() {
-  const [message, setMessage] = useState("Proveravam konekciju...");
-
-  useEffect(() => {
-    const controller = new AbortController();
-
-    async function checkConnection() {
-      try {
-        const response = await fetch(`${apiUrl}/api/health`, {
-          signal: controller.signal,
-        });
-
-        if (!response.ok) {
-          throw new Error("API provera nije uspela.");
-        }
-
-        const data = await response.json();
-
-        setMessage(
-          data.connected
-            ? "Frontend, backend i Neo4j su povezani."
-            : "Konekcija sa bazom nije uspostavljena."
-        );
-      } catch (error) {
-        if (error.name !== "AbortError") {
-          setMessage("Konekcija nije uspela. Proveri backend i bazu.");
-        }
-      }
-    }
-
-    checkConnection();
-
-    return () => controller.abort();
-  }, []);
+  const [page, setPage] = useState("developers");
 
   return (
-    <main style={{ padding: "32px", fontFamily: "Arial, sans-serif" }}>
-      <h1>CareerGraph</h1>
-      <p>Analiza karijera programera i profesionalnih veza.</p>
-      <p>{message}</p>
-    </main>
+    <div className="app">
+      <header className="topbar">
+        <button
+          type="button"
+          className="brand brand-button"
+          onClick={() => setPage("developers")}
+          aria-label="CareerGraph — programeri"
+        >
+          <span className="brand-icon" aria-hidden="true">
+            CG
+          </span>
+          CareerGraph
+        </button>
+
+        <nav className="main-nav" aria-label="Glavna navigacija">
+            {page === "developers" ? (
+                <button
+                type="button"
+                className="nav-button"
+                onClick={() => setPage("companies")}
+                >
+                Kompanije →
+                </button>
+            ) : (
+                <button
+                type="button"
+                className="nav-button"
+                onClick={() => setPage("developers")}
+                >
+                ← Programeri
+                </button>
+            )}
+            </nav>
+      </header>
+
+      {page === "developers" ? (
+        <DevelopersPage />
+      ) : (
+        <CompaniesPage />
+      )}
+    </div>
   );
 }
 
