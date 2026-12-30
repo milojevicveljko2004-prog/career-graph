@@ -524,3 +524,110 @@ fieldset textarea {
   padding-top: 16px;
   border-top: 1px solid #edf1f6;
 }
+
+select {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 11px 12px;
+  border: 1px solid #cdd7e2;
+  border-radius: 8px;
+  background: white;
+  color: #172b3a;
+  font: inherit;
+}
+
+select:focus {
+  outline: 3px solid #d7eee8;
+  border-color: #176b60;
+}
+
+fieldset select {
+  margin-bottom: 18px;
+}
+
+.employment-filters {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.employment-filters > div {
+  min-width: 0;
+}
+
+.employment-card-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.employment-card-heading > div {
+  min-width: 0;
+}
+
+.employment-company {
+  margin: 6px 0 0;
+  color: #176b60;
+  font-size: 14px;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+.employment-position {
+  margin: 18px 0 7px;
+  color: #34485c;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.employment-period {
+  margin: 0;
+  color: #607184;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.employment-status {
+  flex-shrink: 0;
+  padding: 5px 9px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.status-active {
+  color: #17604f;
+  background: #eaf7ef;
+}
+
+.status-ended {
+  color: #607184;
+  background: #edf1f6;
+}
+
+.status-planned {
+  color: #5263a8;
+  background: #edf0ff;
+}
+
+.reference-notice {
+  padding: 12px;
+  border-radius: 8px;
+  background: #fff7e6;
+  color: #805e17;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+@media (max-width: 600px) {
+  .employment-filters {
+    grid-template-columns: 1fr;
+  }
+
+  .employment-card-heading {
+    flex-wrap: wrap;
+  }
+}

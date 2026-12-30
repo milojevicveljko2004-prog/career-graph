@@ -37,8 +37,9 @@ builder.Services.AddSingleton<IDriver>(_ =>
 });
 
 builder.Services.AddScoped<DeveloperService>();
-
 builder.Services.AddScoped<CompanyService>();
+builder.Services.AddScoped<EmploymentService>();
+
 var app = builder.Build();
 
 // dodato za Swagger:
